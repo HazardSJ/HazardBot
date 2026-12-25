@@ -67,7 +67,7 @@ class RFORArchiverBot:
                     datetime.strptime(timestamp[:-6], "%H:%M, %d %B %Y")
                     for timestamp in timestamps
                 )
-                if (datetime.utcnow() - timestamps[-1]).days >= 5:
+                if (datetime.utcnow() - timestamps[-1]).days >= 4:
                     archivable.append(discussion)
             if len(archivable) == 0:
                 continue
