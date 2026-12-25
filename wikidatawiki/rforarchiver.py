@@ -25,6 +25,7 @@ class RFORArchiverBot:
             "event-organizer": self.base_page.title() + "/RfEventOrganizer/%Y",  # archived by the year
             "ipblock-exempt": self.base_page.title() + "/RfIPBE/%Y",  # archived by the year
             "propertycreator": self.base_page.title() + "/RfPropertyCreator/%B %Y",
+            "taiv": self.base_page.title() + "/RfTAIV/%Y",  # archived by the year
             "rollbacker": self.base_page.title() + "/RfRollback/%B %Y"
         }
         self.closed_regex = "\n\{\{\s*(?:A(?:rchive)?|D(?:iscussion)?) ?top\|.*?\}\}.*?"
@@ -45,6 +46,8 @@ class RFORArchiverBot:
                 group = "ipblock-exempt"
             elif "property" in heading:
                 group = "propertycreator"
+            elif "taiv" in heading:
+                group = "taiv"
             elif "rollback" in heading:
                 group = "rollbacker"
             else:
